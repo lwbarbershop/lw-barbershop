@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LW BARBERSHOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C1014;--ink:#F2F3F4;--muted:#9AA2AB;
+  --line:rgba(255,255,255,.14);--line-strong:rgba(255,255,255,.34);
+  --metal:linear-gradient(135deg,#F4F4F5 0%,#C3C7CC 45%,#8E949B 100%);
+  --on-metal:#12161A;
+  --green:#6FD9A3;--green-bg:rgba(111,217,163,.14);
+  --amber:#EDBB62;--amber-bg:rgba(237,187,98,.13);
+  --red:#FF8A80;--red-bg:rgba(255,138,128,.1);
+  --glass:rgba(255,255,255,.07);
+  --glass-border:rgba(255,255,255,.2);
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+  --display:'Anton','Arial Narrow','Impact',sans-serif;
+  --body:'DM Sans','Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font-family:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid rgba(255,255,255,.75);outline-offset:3px}
+
+/* Fondo con luces para que el vidrio se note */
+.shell{
+  width:100%;min-height:100vh;margin:0 auto;display:flex;flex-direction:column;
+  background:
+    radial-gradient(600px 400px at 90% 5%,rgba(160,175,200,.28),transparent 60%),
+    radial-gradient(500px 420px at 5% 45%,rgba(110,130,160,.22),transparent 60%),
+    radial-gradient(520px 420px at 80% 95%,rgba(190,190,200,.18),transparent 60%),
+    #0C1014;
+}
+.stripe{height:2px;background:linear-gradient(90deg,transparent,#E4E6E9 50%,transparent)}
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;
+  background:rgba(12,16,20,.94);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+
+/* Letra grunge blanca estilo WELCOME */
+.brand-mark,.page-head h2,.ticket-head h3,.brand h1{
+  font-family:var(--display);font-weight:400;text-transform:uppercase;color:#fff;
+}
+.brand-mark,.page-head h2,.ticket-head h3,.brand h1{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%3E%3Cfilter%20id='n'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.55'%20numOctaves='2'%20seed='7'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%2014%200%200%200%20-4.7'/%3E%3C/filter%3E%3Crect%20width='200'%20height='200'%20filter='url%28%23n%29'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%3E%3Cfilter%20id='n'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.55'%20numOctaves='2'%20seed='7'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%2014%200%200%200%20-4.7'/%3E%3C/filter%3E%3Crect%20width='200'%20height='200'%20filter='url%28%23n%29'/%3E%3C/svg%3E");-webkit-mask-size:200px 200px;mask-size:200px 200px}
+.brand-mark{flex:none;font-size:1.9rem;line-height:1;letter-spacing:.02em}
+.brand h1{margin:0;font-size:.95rem;letter-spacing:.12em}
+.brand p{margin:2px 0 0;font-size:.75rem;color:var(--muted)}
+main{padding:24px 20px 40px;flex:1}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:.8rem 1.2rem;border:1px solid transparent;border-radius:12px;font-weight:500;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;position:relative;overflow:hidden;transition:transform .15s ease,background-color .15s ease}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:var(--metal);color:var(--on-metal);font-weight:700}
+.btn-primary:hover:not(:disabled){filter:brightness(1.08)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--ink);border-color:var(--line-strong);}
+.btn-ok{background:var(--green-bg);color:var(--green);border-color:rgba(111,217,163,.4)}
+.btn-delete{background:transparent;color:var(--red);border-color:rgba(255,138,128,.38)}
+.btn-delete:hover{background:var(--red-bg);border-color:var(--red)}
+.btn-sm{padding:.5rem .8rem;font-size:.7rem}
+.btn-lg{padding:1.1rem 1.2rem;font-size:.9rem;width:100%;border-radius:14px}
+.topbar .btn{border-radius:999px;padding:.5rem 1rem;font-size:.7rem}
+
+.view-section{display:none}
+.view-section.active{display:block}
+.page-head{margin-bottom:28px}
+.page-head h2{margin:0;font-size:3.4rem;line-height:.95;letter-spacing:.02em}
+.page-head p{margin:12px 0 0;color:var(--muted);font-weight:300;font-size:.95rem}
+
+.step{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:.75rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase}
+.step-n{font-weight:300;color:var(--muted)}
+.step::after{content:"";flex:1;height:1px;background:var(--line)}
+.step-block{margin-bottom:28px}
+
+/* Cuadros de vidrio */
+.combo,.hour,.ticket,.stats,.table-container,.field input,.summary{
+  background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+  
+}
+
+.combo-list{display:grid;gap:10px}
+.combo{display:flex;align-items:center;gap:12px;width:100%;padding:16px;border-radius:14px;text-align:left;cursor:pointer;color:var(--ink);position:relative;overflow:hidden;transition:transform .15s ease,background-color .15s ease}
+.combo-radio{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.4);position:relative}
+.combo-title{flex:1;font-weight:500;font-size:.95rem}
+.combo-price{font-weight:300;font-size:1.5rem;line-height:1}
+.combo[aria-checked="true"]{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.16)}
+.combo-radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--metal);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.combo[aria-checked="true"] .combo-radio::after{transform:scale(1)}
+.combo[aria-checked="true"] .combo-radio{border-color:var(--ink)}
+
+.field label{display:block;margin-bottom:8px;font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{width:100%;padding:1rem;border-radius:12px;font-size:16px;color:var(--ink);color-scheme:dark}
+.field input::placeholder{color:#7d8791}
+.date-field{width:100%}
+
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 12px;font-size:.75rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.swatch{width:12px;height:12px;border-radius:3px;border:1px solid var(--line-strong);background:var(--glass)}
+.swatch.sel{background:var(--metal);border-color:transparent}
+.swatch.busy{border-color:var(--line);background:repeating-linear-gradient(-45deg,rgba(255,255,255,.1) 0 2px,transparent 2px 5px)}
+
+.hours-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hour{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:10px 6px;border-radius:12px;font-weight:500;font-size:.95rem;color:var(--ink);cursor:pointer;position:relative;overflow:hidden;transition:transform .15s ease,background-color .15s ease}
+.hour small{font-size:.65rem;font-weight:400}
+.hour.is-selected{background:var(--metal);border-color:transparent;color:var(--on-metal);font-weight:700}
+.hour.is-booked{cursor:not-allowed;color:#7d8791;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 3px,transparent 3px 7px),rgba(255,255,255,.03)}
+.hour.is-booked span{text-decoration:line-through}
+.hour.is-past{cursor:not-allowed;opacity:.35;background:rgba(255,255,255,.02)}
+.loading{text-align:center;padding:2rem;color:var(--muted);grid-column:1/-1}
+
+.ticket{width:100%;border-radius:16px;overflow:hidden}
+.ticket-head{padding:24px 20px 20px;text-align:center;background:var(--green-bg)}
+.ticket-check{width:48px;height:48px;margin:0 auto 12px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#0C1014}
+.ticket-head h3{margin:0;font-size:2rem;color:var(--green)}
+.ticket-head p{margin:4px 0 0;color:var(--muted);font-size:.85rem}
+.appointment-details{padding:6px 20px}
+.appointment-details .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.appointment-details .row:last-child{border-bottom:0}
+.appointment-details .k{color:var(--muted)}
+.appointment-details .v{font-weight:500;text-align:right;word-break:break-word}
+.ticket-actions{display:flex;flex-direction:column;gap:10px;padding:16px 20px 20px;border-top:1px dashed var(--line-strong)}
+.ticket-actions .btn{width:100%}
+
+.admin-head{display:flex;flex-direction:column;gap:16px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border-radius:12px;margin-bottom:20px;overflow:hidden}
+.stat{padding:16px 14px;border-left:1px solid var(--line);border-top:1px solid var(--line);text-align:center}
+.stat:nth-child(-n+2){border-top:0}
+.stat:nth-child(odd){border-left:0}
+.stat span{display:block;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stat strong{display:block;margin-top:4px;font-weight:300;font-size:2rem;line-height:1.1}
+.table-container{overflow-x:auto;border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;font-size:.85rem;border-bottom:1px solid var(--line)}
+th{background:rgba(255,255,255,.06);color:var(--muted);font-size:.65rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.cell-sub{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.num{color:var(--muted);font-weight:300}
+tr.completed-row{background:rgba(111,217,163,.05)}
+tr.completed-row .client-name{text-decoration:line-through;color:var(--muted)}
+.whatsapp-link{color:var(--green);font-weight:500;text-decoration:none}
+.whatsapp-link:hover{text-decoration:underline}
+.badge-hour{display:inline-block;padding:.1rem .4rem;border:1px solid var(--line-strong);border-radius:4px;font-weight:500;font-size:.8rem}
+.status-badge{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.status-pending{background:var(--amber-bg);color:var(--amber)}
+.status-completed{background:var(--green-bg);color:var(--green)}
+.row-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);max-width:calc(100% - 32px);padding:12px 18px;background:rgba(236,237,239,.88);color:#12161A;border-radius:12px;font-size:.88rem;font-weight:500;box-shadow:0 4px 10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:var(--red);color:#2A0D0A}
+
+.my-bookings{margin-bottom:28px}
+.my-bookings-list{display:grid;gap:12px}
+.summary{border-radius:14px;padding:18px}
+.summary-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.summary-top h3{margin:0;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.summary dl{margin:0}
+.summary .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0;font-weight:500;text-align:right}
+.summary-total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 16px}
+.summary-total span:first-child{color:var(--muted);font-size:.88rem}
+.summary-total span:last-child{font-weight:300;font-size:2.2rem;line-height:1}
+
+.btn:active:not(:disabled),.combo:active,.hour.is-available:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="stripe" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">LBS</div>
+      <div>
+        <h1 id="nav-title">LW BARBERSHOP</h1>
+        <p id="nav-sub">Reserva móvil</p>
+      </div>
+    </div>
+    <div>
+      <button id="btn-switch-client" class="btn btn-primary" onclick="switchView('client')" style="display:none">Reservar</button>
+      <button id="btn-switch-admin" class="btn btn-ghost" onclick="checkAdminAccess()">Admin</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- CLIENTE -->
+    <div id="client-view" class="view-section active">
+      <div class="page-head">
+        <h2>Reserva<br>tu corte</h2>
+        <p>Selecciona tu servicio, día y hora de forma rápida desde tu celular.</p>
+      </div>
+
+      <section id="my-bookings" class="my-bookings" style="display:none">
+        <h3 class="step">Tu cita actual</h3>
+        <div id="my-bookings-list" class="my-bookings-list"></div>
+      </section>
+
+      <form id="booking-form" onsubmit="saveAppointment(event)">
+        <section class="step-block">
+          <h3 class="step"><span class="step-n">01</span>Elige tu combo</h3>
+          <div class="combo-list" role="radiogroup" aria-label="Combo de corte">
+            <button type="button" class="combo" role="radio" aria-checked="false" onclick="selectCombo(this,'Corte normal',120)">
+              <span class="combo-radio"></span><span class="combo-title">Corte normal</span><span class="combo-price">$120</span>
+            </button>
+            <button type="button" class="combo" role="radio" aria-checked="false" onclick="selectCombo(this,'Corte con cero',130)">
+              <span class="combo-radio"></span><span class="combo-title">Corte con cero</span><span class="combo-price">$130</span>
+            </button>
+            <button type="button" class="combo" role="radio" aria-checked="false" onclick="selectCombo(this,'Corte con navaja',140)">
+              <span class="combo-radio"></span><span class="combo-title">Corte con navaja</span><span class="combo-price">$140</span>
+            </button>
+            <button type="button" class="combo" role="radio" aria-checked="false" onclick="selectCombo(this,'Corte normal y barba',160)">
+              <span class="combo-radio"></span><span class="combo-title">Corte normal y barba</span><span class="combo-price">$160</span>
+            </button>
+            <button type="button" class="combo" role="radio" aria-checked="false" onclick="selectCombo(this,'Corte con navaja y barba',170)">
+              <span class="combo-radio"></span><span class="combo-title">Corte con navaja y barba</span><span class="combo-price">$170</span>
+            </button>
+            <button type="button" class="combo" role="radio" aria-checked="false" onclick="selectCombo(this,'Ziza sin patillas',100)">
+              <span class="combo-radio"></span><span class="combo-title">Ziza sin patillas</span><span class="combo-price">$100</span>
+            </button>
+            <button type="button" class="combo" role="radio" aria-checked="false" onclick="selectCombo(this,'Ziza normal',60)">
+              <span class="combo-radio"></span><span class="combo-title">Ziza normal</span><span class="combo-price">$60</span>
+            </button>
+            <button type="button" class="combo" role="radio" aria-checked="false" onclick="selectCombo(this,'Corte con tijeras',80)">
+              <span class="combo-radio"></span><span class="combo-title">Corte con tijeras</span><span class="combo-price">$80</span>
+            </button>
+            <button type="button" class="combo" role="radio" aria-checked="false" onclick="selectCombo(this,'Cejas',40)">
+              <span class="combo-radio"></span><span class="combo-title">Cejas</span><span class="combo-price">$40</span>
+            </button>
+            <button type="button" class="combo" role="radio" aria-checked="false" onclick="selectCombo(this,'Ziza y barba',100)">
+              <span class="combo-radio"></span><span class="combo-title">Ziza y barba</span><span class="combo-price">$100</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="step-block">
+          <h3 class="step"><span class="step-n">02</span>Elige el día</h3>
+          <div class="field date-field">
+            <input type="date" id="appointment-date" aria-label="Fecha de la cita" required onchange="loadOccupiedHours()">
+          </div>
+        </section>
+
+        <section class="step-block">
+          <h3 class="step"><span class="step-n">03</span>Elige la hora</h3>
+          <div class="legend">
+            <span><i class="swatch"></i>Libre</span>
+            <span><i class="swatch sel"></i>Elegida</span>
+            <span><i class="swatch busy"></i>Ocupada</span>
+          </div>
+          <div id="hours-container" class="hours-grid"></div>
+        </section>
+
+        <section class="step-block">
+          <h3 class="step"><span class="step-n">04</span>Tus datos</h3>
+          <div class="field">
+            <label for="client-name">Nombre completo</label>
+            <input type="text" id="client-name" required placeholder="Ej. Carlos Pérez" autocomplete="name">
+          </div>
+          <div class="field" style="margin-top:14px">
+            <label for="client-phone">Teléfono / WhatsApp</label>
+            <input type="tel" id="client-phone" required placeholder="9988-7766" autocomplete="tel">
+          </div>
+        </section>
+
+        <div style="margin-top:24px">
+          <button id="submit-btn" type="submit" class="btn btn-primary btn-lg">Confirmar cita</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- CITA REGISTRADA -->
+    <div id="success-card-view" class="view-section">
+      <div class="ticket">
+        <div class="ticket-head">
+          <div class="ticket-check" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h3>¡Cita confirmada!</h3>
+          <p>Tu reserva quedó registrada en este dispositivo.</p>
+        </div>
+        <div class="appointment-details" id="appointment-summary-box"></div>
+        <div class="ticket-actions">
+          <button class="btn btn-delete" onclick="cancelJustBookedAppointment()">Cancelar cita</button>
+          <button class="btn btn-primary" onclick="resetToNewBooking()">Agendar otra</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div id="admin-view" class="view-section">
+      <div class="admin-head">
+        <div class="page-head" style="margin:0">
+          <h2>Panel Propietario</h2>
+          <p>Gestión de citas móviles.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="loadAdminData()">Actualizar lista</button>
+      </div>
+      <div class="stats" id="stats-bar">
+        <div class="stat"><span>Totales</span><strong id="stat-total">0</strong></div>
+        <div class="stat"><span>Pendientes</span><strong id="stat-pending">0</strong></div>
+        <div class="stat"><span>Realizadas</span><strong id="stat-done">0</strong></div>
+        <div class="stat"><span>Ingresos</span><strong id="stat-income">$0</strong></div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Cliente</th><th>Contacto</th><th>Servicio</th><th>Fecha / Hora</th><th>Estado</th></tr>
+          </thead>
+          <tbody id="table-body">
+            <tr><td colspan="6" class="loading">Cargando citas...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ====== CONFIGURACIÓN DE FIREBASE: pega aquí los datos de tu proyecto ====== */
+const firebaseConfig = {
+  apiKey: "AIzaSyDHqLP68t2ZRdB4y8BdSpKG0yqmeh_z5Z8",
+  authDomain: "lowbarbershop-3dd2f.firebaseapp.com",
+  projectId: "lowbarbershop-3dd2f",
+  storageBucket: "lowbarbershop-3dd2f.firebasestorage.app",
+  messagingSenderId: "801349899029",
+  appId: "1:801349899029:web:b7e4c94d99fd4f30630f1c"
+};
+/* ========================================================================== */
+
+let db = null;
+if(firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("PEGA")){
+  try{ firebase.initializeApp(firebaseConfig); db = firebase.firestore(); }catch(e){ console.error(e); }
+}
+const citasCol = () => db.collection("citas");
+const ocupadasCol = () => db.collection("ocupadas");
+const lockIdFor = (date, hour) => date + "_" + String(hour).replace(/[^a-z0-9]/gi,"");
+function dbError(err){ console.error(err); toast("No se pudo conectar con la base de datos.","error"); }
+
+let occupiedCache = [];
+let occupiedReady = false;
+let citasCache = [];
+let adminUnsub = null;
+
+const DB_KEY = "ac_todas_las_citas";
+const MY_ACTIVE_ID_KEY = "ac_mi_cita_activa";
+const BRAND = "Low Barber Shop";
+
+let selectedComboData = null;
+let selectedHour = null;
+
+const availableHoursList = ["7 am","7:40 am","8:20 am","9 am","9:40 am","10 am","10:40 am","11:20 am","12 pm","12:40 pm","1:20 pm","2 pm","2:40 pm","3:20 pm","4 pm","4:40 pm","5:20 pm","6 pm","6:40 pm","7:20 pm","8 pm","8:40 pm","9 pm"];
+
+function getTodayStr(){
+  const n = new Date();
+  return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2,"0") + "-" + String(n.getDate()).padStart(2,"0");
+}
+
+const todayStr = getTodayStr();
+document.getElementById("appointment-date").min = todayStr;
+document.getElementById("appointment-date").value = todayStr;
+
+window.onload = function(){
+  if(db){
+    ocupadasCol().onSnapshot(snap => {
+      occupiedCache = snap.docs.map(d => d.data());
+      occupiedReady = true;
+      renderHours();
+    }, dbError);
+  }
+  loadOccupiedHours();
+};
+
+function getMyActiveId(){ return localStorage.getItem(MY_ACTIVE_ID_KEY) || null; }
+function setMyActiveId(id){
+  if(id) localStorage.setItem(MY_ACTIVE_ID_KEY, id);
+  else localStorage.removeItem(MY_ACTIVE_ID_KEY);
+}
+
+async function refreshMyBookings(){
+  const activeId = getMyActiveId();
+  const wrap = document.getElementById("my-bookings");
+  const box = document.getElementById("my-bookings-list");
+
+  if(!activeId || !db){ wrap.style.display = "none"; box.innerHTML = ""; return; }
+
+  let found = null;
+  try{
+    const snap = await citasCol().doc(activeId).get();
+    if(snap.exists) found = snap.data();
+  }catch(e){ dbError(e); return; }
+
+  if(!found || found.status === "Cancelada" || found.status === "Completada"){
+    setMyActiveId(null); wrap.style.display = "none"; box.innerHTML = ""; return;
+  }
+
+  box.innerHTML = `
+    <div class="summary">
+      <div class="summary-top">
+        <h3>Tu reserva activa</h3>
+        <span class="status-badge status-pending">Pendiente</span>
+      </div>
+      <dl>
+        <div class="row"><dt>Servicio</dt><dd>${escapeHtml(found.service)}</dd></div>
+        <div class="row"><dt>Día</dt><dd>${escapeHtml(formatDate(found.date))}</dd></div>
+        <div class="row"><dt>Hora</dt><dd>${escapeHtml(found.hour)}</dd></div>
+      </dl>
+      <div class="summary-total"><span>Total a pagar</span><span>$${escapeHtml(found.precio)}</span></div>
+      <button type="button" class="btn btn-delete btn-lg" onclick="cancelMyBooking('${found.idDoc}')">Cancelar esta cita</button>
+    </div>
+  `;
+  wrap.style.display = "block";
+}
+
+async function removeCita(id, date, hour){
+  const batch = db.batch();
+  batch.delete(citasCol().doc(id));
+  batch.delete(ocupadasCol().doc(lockIdFor(date, hour)));
+  await batch.commit();
+}
+
+async function cancelMyBooking(id){
+  if(!confirm("¿Seguro que quieres cancelar esta cita?")) return;
+  try{
+    const snap = await citasCol().doc(id).get();
+    if(snap.exists){ const c = snap.data(); await removeCita(id, c.date, c.hour); }
+    setMyActiveId(null);
+    toast("Cita cancelada.");
+    loadOccupiedHours();
+  }catch(e){ dbError(e); }
+}
+
+function hourTo24(h){
+  const parts = String(h).split(" ");
+  const hm = parts[0].split(":");
+  let hh = parseInt(hm[0], 10) % 12;
+  const mm = hm[1] ? parseInt(hm[1], 10) : 0;
+  if(parts[1] === "pm") hh += 12;
+  return hh * 60 + mm; // minutos desde medianoche
+}
+
+function formatDate(str){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(str))) return String(str ?? "");
+  const p = str.split("-");
+  const d = new Date(+p[0], +p[1] - 1, +p[2]);
+  return d.toLocaleDateString("es", { weekday:"long", day:"numeric", month:"long" });
+}
+
+let toastTimer = null;
+function toast(message, type){
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.className = "toast show" + (type === "error" ? " error" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = "toast"; }, 3000);
+}
+
+function selectCombo(element, name, price){
+  document.querySelectorAll(".combo").forEach(c => c.setAttribute("aria-checked","false"));
+  element.setAttribute("aria-checked","true");
+  selectedComboData = { name, price };
+}
+
+function loadOccupiedHours(){
+  selectedHour = null;
+  renderHours();
+  refreshMyBookings();
+}
+
+function renderHours(){
+  const date = document.getElementById("appointment-date").value;
+  const container = document.getElementById("hours-container");
+  if(!db){ container.innerHTML = '<div class="loading">Falta configurar la base de datos.</div>'; return; }
+  if(!occupiedReady){ container.innerHTML = '<div class="loading">Consultando horarios...</div>'; return; }
+
+  const occupied = occupiedCache.filter(a => a.date === date).map(a => a.hour);
+  if(selectedHour && occupied.includes(selectedHour)) selectedHour = null;
+  const isToday = (date === getTodayStr());
+  const nowMinutes = new Date().getHours() * 60 + new Date().getMinutes();
+
+  container.innerHTML = availableHoursList.map(h => {
+    if(occupied.includes(h)){
+      return `<button type="button" class="hour is-booked" disabled><span>${h}</span><small>Ocupada</small></button>`;
+    }
+    if(isToday && hourTo24(h) <= nowMinutes){
+      return `<button type="button" class="hour is-past" disabled>${h}<small>Pasada</small></button>`;
+    }
+    return `<button type="button" class="hour is-available${h === selectedHour ? " is-selected" : ""}" onclick="selectHour(this,'${h}')">${h}</button>`;
+  }).join("");
+}
+
+function selectHour(element, hour){
+  document.querySelectorAll(".hour").forEach(h => h.classList.remove("is-selected"));
+  element.classList.add("is-selected");
+  selectedHour = hour;
+}
+
+async function saveAppointment(event){
+  event.preventDefault();
+  if(!db){ toast("Falta configurar la base de datos.","error"); return; }
+  if(!selectedComboData){ toast("Por favor selecciona un combo.","error"); return; }
+  if(!document.getElementById("appointment-date").value){ toast("Por favor selecciona una fecha.","error"); return; }
+  if(!selectedHour){ toast("Por favor selecciona una hora.","error"); return; }
+
+  const name = document.getElementById("client-name").value.trim();
+  const phone = document.getElementById("client-phone").value.trim();
+  const date = document.getElementById("appointment-date").value;
+  const hour = selectedHour;
+
+  const submitBtn = document.getElementById("submit-btn");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Guardando...";
+
+  try{
+    const newId = "appt_" + Date.now();
+    const lockRef = ocupadasCol().doc(lockIdFor(date, hour));
+    const citaRef = citasCol().doc(newId);
+    await db.runTransaction(async tx => {
+      const lock = await tx.get(lockRef);
+      if(lock.exists) throw new Error("OCUPADA");
+      tx.set(lockRef, { date, hour, citaId:newId });
+      tx.set(citaRef, {
+        idDoc:newId, name, phone,
+        service:selectedComboData.name, precio:selectedComboData.price,
+        date, hour, status:"Pendiente", creada:Date.now()
+      });
+    });
+    setMyActiveId(newId);
+
+    renderSuccessTicket({
+      servicio:selectedComboData.name, precio:selectedComboData.price,
+      fecha:date, hora:hour, nombre:name
+    });
+    switchView("success");
+    toast("¡Cita reservada con éxito!");
+  }catch(e){
+    if(e && e.message === "OCUPADA"){
+      toast("Esa hora acaba de ser reservada. Elige otra.","error");
+      selectedHour = null; renderHours();
+    }else{
+      dbError(e);
+    }
+  }finally{
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Confirmar cita";
+  }
+}
+
+function renderSuccessTicket(data){
+  document.getElementById("appointment-summary-box").innerHTML = `
+    <div class="row"><span class="k">Cliente</span><span class="v">${escapeHtml(data.nombre)}</span></div>
+    <div class="row"><span class="k">Servicio</span><span class="v">${escapeHtml(data.servicio)}</span></div>
+    <div class="row"><span class="k">Día</span><span class="v">${escapeHtml(formatDate(data.fecha))}</span></div>
+    <div class="row"><span class="k">Hora</span><span class="v">${escapeHtml(data.hora)}</span></div>
+    <div class="row"><span class="k">Total</span><span class="v">$${escapeHtml(data.precio)}</span></div>
+  `;
+}
+
+async function cancelJustBookedAppointment(){
+  const activeId = getMyActiveId();
+  if(!activeId){ resetToNewBooking(); return; }
+  if(!confirm("¿Seguro que deseas cancelar tu cita?")) return;
+  try{
+    const snap = await citasCol().doc(activeId).get();
+    if(snap.exists){ const c = snap.data(); await removeCita(activeId, c.date, c.hour); }
+    setMyActiveId(null);
+    toast("Cita cancelada.");
+    resetToNewBooking();
+  }catch(e){ dbError(e); }
+}
+
+function resetToNewBooking(){
+  selectedHour = null;
+  document.getElementById("booking-form").reset();
+  document.getElementById("appointment-date").value = getTodayStr();
+  document.querySelectorAll(".combo").forEach(c => c.setAttribute("aria-checked","false"));
+  selectedComboData = null;
+  loadOccupiedHours();
+  switchView("client");
+}
+
+function switchView(view){
+  if(view !== "admin" && adminUnsub){ adminUnsub(); adminUnsub = null; }
+  document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+  const t = document.getElementById("nav-title");
+  const s = document.getElementById("nav-sub");
+  const bc = document.getElementById("btn-switch-client");
+  const ba = document.getElementById("btn-switch-admin");
+  if(view === "client"){
+    document.getElementById("client-view").classList.add("active");
+    bc.style.display = "none"; ba.style.display = "inline-flex";
+    t.textContent = "LOW BARBER SHOP"; s.textContent = "Reserva móvil";
+    refreshMyBookings();
+  }else if(view === "success"){
+    document.getElementById("success-card-view").classList.add("active");
+    bc.style.display = "inline-flex"; ba.style.display = "none";
+    t.textContent = "LOW BARBER SHOP"; s.textContent = "Confirmación";
+  }else if(view === "admin"){
+    document.getElementById("admin-view").classList.add("active");
+    bc.style.display = "inline-flex"; ba.style.display = "none";
+    t.textContent = "ADMIN"; s.textContent = "Panel móvil";
+    loadAdminData();
+  }
+}
+
+function checkAdminAccess(){
+  const pass = prompt("Introduce la contraseña de administrador:");
+  if(pass === "47335") switchView("admin");
+  else if(pass !== null) toast("Contraseña incorrecta","error");
+}
+
+function loadAdminData(){
+  const tbody = document.getElementById("table-body");
+  if(!db){ tbody.innerHTML = '<tr><td colspan="6" class="loading">Falta configurar la base de datos.</td></tr>'; return; }
+  if(!adminUnsub){
+    tbody.innerHTML = '<tr><td colspan="6" class="loading">Cargando citas...</td></tr>';
+    adminUnsub = citasCol().onSnapshot(snap => {
+      citasCache = snap.docs.map(d => d.data()).sort((a,b) => (a.creada||0) - (b.creada||0));
+      renderAdmin();
+    }, dbError);
+  }else{
+    renderAdmin();
+  }
+}
+
+function renderAdmin(){
+  const tbody = document.getElementById("table-body");
+  const apps = citasCache;
+  let pending = 0, done = 0, income = 0;
+
+  if(apps.length === 0){
+    tbody.innerHTML = '<tr><td colspan="6" class="loading">No hay citas en este celular.</td></tr>';
+  }else{
+    tbody.innerHTML = apps.map((a, i) => {
+      const isDone = a.status === "Completada";
+      if(isDone){ done++; income += Number(a.precio || 0); } else { pending++; }
+      const msg = "Hola " + a.name + ", te contactamos de " + BRAND + " respecto a tu cita para el " + formatDate(a.date) + " a las " + a.hour + ".";
+      return `
+        <tr class="${isDone ? "completed-row" : ""}">
+          <td class="num">${i + 1}</td>
+          <td><strong class="client-name">${escapeHtml(a.name)}</strong></td>
+          <td><a href="https://wa.me/${cleanPhone(a.phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" class="whatsapp-link">${escapeHtml(a.phone)}</a></td>
+          <td>${escapeHtml(a.service)} <span class="cell-sub">$${escapeHtml(a.precio || 0)}</span></td>
+          <td><span class="badge-hour">${escapeHtml(formatDate(a.date))}</span><span class="cell-sub">${escapeHtml(a.hour)}</span></td>
+          <td>
+            <span class="status-badge ${isDone ? "status-completed" : "status-pending"}">${isDone ? "Realizada" : "Pendiente"}</span>
+            <div class="row-actions">
+              ${isDone
+                ? `<button class="btn btn-sm btn-ghost" onclick="updateStatus('${a.idDoc}','Pendiente')">Pendiente</button>`
+                : `<button class="btn btn-sm btn-ok" onclick="updateStatus('${a.idDoc}','Completada')">Realizada</button>`}
+              <button class="btn btn-sm btn-delete" onclick="deleteAppointment('${a.idDoc}')">Borrar</button>
+            </div>
+          </td>
+        </tr>`;
+    }).join("");
+  }
+
+  document.getElementById("stat-total").textContent = apps.length;
+  document.getElementById("stat-pending").textContent = pending;
+  document.getElementById("stat-done").textContent = done;
+  document.getElementById("stat-income").textContent = "$" + income;
+}
+
+async function updateStatus(id, newStatus){
+  const c = citasCache.find(a => String(a.idDoc) === String(id));
+  if(!c){ toast("No se encontró la cita.","error"); return; }
+  try{
+    const lockRef = ocupadasCol().doc(lockIdFor(c.date, c.hour));
+    const citaRef = citasCol().doc(id);
+    await db.runTransaction(async tx => {
+      const lock = await tx.get(lockRef);
+      if(newStatus === "Completada"){
+        if(lock.exists && lock.data().citaId === id) tx.delete(lockRef);
+      }else{
+        if(lock.exists && lock.data().citaId !== id) throw new Error("OCUPADA");
+        tx.set(lockRef, { date:c.date, hour:c.hour, citaId:id });
+      }
+      tx.update(citaRef, { status:newStatus });
+    });
+    if(newStatus === "Completada" && String(id) === String(getMyActiveId())) setMyActiveId(null);
+    toast("Estado actualizado.");
+    refreshMyBookings();
+  }catch(e){
+    if(e && e.message === "OCUPADA") toast("Ese horario ya lo tomó otra cita.","error");
+    else dbError(e);
+  }
+}
+
+async function deleteAppointment(id){
+  if(!confirm("¿Estás seguro de eliminar esta cita?")) return;
+  const c = citasCache.find(a => String(a.idDoc) === String(id));
+  if(!c){ toast("No se encontró la cita.","error"); return; }
+  try{
+    await removeCita(id, c.date, c.hour);
+    if(String(id) === String(getMyActiveId())) setMyActiveId(null);
+    toast("Cita eliminada.");
+  }catch(e){ dbError(e); }
+}
+
+function cleanPhone(p){ return String(p || "").replace(/\D/g, ""); }
+
+function escapeHtml(str){
+  return String(str ?? "")
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+</script>
+</body>
+</html>
+
